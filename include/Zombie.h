@@ -3,6 +3,7 @@
 #include "SpriteRenderer.h"
 #include "Animator.h"
 #include "Sound.h"
+#include "Timer.h"
 
 class Zombie : public Component {
     public:
@@ -12,6 +13,14 @@ class Zombie : public Component {
         void Render();
 
     private:
-        int hitpoints;
         Sound deathSound;
+        Sound hitSound;
+
+        Animator animator;
+
+        int hitpoints;
+        Timer hitTimer;
+        Timer deathTimer;
+        bool hit;
+
 };

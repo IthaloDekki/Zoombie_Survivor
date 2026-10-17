@@ -1,12 +1,16 @@
 #include "Game.h"
 #include "Resources.h"
+#include "InputManager.h"
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
 
 Game* Game::instance = nullptr;
 
-Game::Game(string title, int width, int height){
+Game::Game(string title, int width, int height)
+    :   frameStart(0),
+        dt(0.0f)
+{
     if(instance != nullptr){
         throw std::runtime_error("Game instance already exists");
     };
@@ -87,7 +91,9 @@ SDL_Renderer* Game::GetRenderer(){
 
 void Game::Run(){
     while(!state->QuitRequested()){
-        state->Update(0);
+        CalculateDeltaTime();
+        InputManager::GetInstance().Update();
+        state->Update(GetDeltaTime());
         state->Render();
         SDL_RenderPresent(renderer);
         SDL_Delay(33);
@@ -107,4 +113,16 @@ Game& Game::GetInstance(){
 
     return *instance;
 
+};
+
+void Game::CalculateDeltaTime(){
+    Uint32 tick = SDL_GetTicks();
+
+    dt = (tick - frameStart) / 1000.0f;
+
+    frameStart = tick;
+};
+
+float Game::GetDeltaTime(){
+    return dt;
 };

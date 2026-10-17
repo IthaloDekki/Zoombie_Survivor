@@ -16,7 +16,7 @@ class TileSet {
         Sprite tileSet;
         int tileWidth;
         int tileHeight;
-        int tileCount;
+        unsigned int tileCount;
 };
 
 #endif

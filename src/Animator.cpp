@@ -1,6 +1,7 @@
 #include "Animator.h"
 #include "GameObject.h"
 #include "SpriteRenderer.h"
+#include "Timer.h"
 
 Animator::Animator(GameObject& associated)
     : Component(associated),
@@ -11,7 +12,7 @@ Animator::Animator(GameObject& associated)
 void Animator::Update(float dt) {
     if (frameTime == 0) return;
 
-    timeElapsed++;
+    timeElapsed += dt;
 
     if (timeElapsed > frameTime) {
         currentFrame++;

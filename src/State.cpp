@@ -4,6 +4,8 @@
 #include "Zombie.h"
 #include "TileMap.h"
 #include "TileSet.h"
+#include "InputManager.h"
+#include "Camera.h"
 
 State::State()
     :   music(),
@@ -25,6 +27,7 @@ void State::LoadAssets() {
         "resources/img/Background.png"
     );
     bg->AddComponent(sr);
+    sr->SetCameraFollower(true);
     AddObject(bg);
 
     GameObject* mapGO = new GameObject();
@@ -46,34 +49,38 @@ void State::LoadAssets() {
 
     AddObject(mapGO);
 
-    GameObject* zombieGO = new GameObject();
-    zombieGO->AddComponent(new Zombie(*zombieGO));
-    zombieGO->box.x = 600;
-    zombieGO->box.y = 450;
-    AddObject(zombieGO);
-
-
-    GameObject* zombieGO2 = new GameObject();
-    zombieGO2->AddComponent(new Zombie(*zombieGO2));
-    zombieGO2->box.x = 300;
-    zombieGO2->box.y = 200;
-    AddObject(zombieGO2);
-
-
-    GameObject* zombieGO3 = new GameObject();
-    zombieGO3->AddComponent(new Zombie(*zombieGO3));
-    zombieGO3->box.x = 900;
-    zombieGO3->box.y = 300;
-    AddObject(zombieGO3);
-
     music.Open("resources/audio/BGM.wav"); // definir na classe Music
     music.Play();
 };
 
 void State::Update(float dt) {
-    if (SDL_QuitRequested()) {
+    if (InputManager::GetInstance().KeyPress(SDLK_SPACE))
+    {
+        std::cout << "SPACE detectado\n";
+    }
+
+    Camera::Update(dt);
+
+    if (InputManager::GetInstance().QuitRequested() || 
+        InputManager::GetInstance().KeyPress(SDLK_ESCAPE)) 
+    {
         quitRequested = true;
     };
+
+    if (InputManager::GetInstance().KeyPress(SDLK_SPACE))
+    {
+
+        GameObject* zombieGO = new GameObject();
+
+        zombieGO->AddComponent(new Zombie(*zombieGO));
+
+        zombieGO->box.x = InputManager::GetInstance().GetMouseX()
+                            + static_cast<int>(Camera::pos.x);
+        zombieGO->box.y = InputManager::GetInstance().GetMouseY()
+                            + static_cast<int>(Camera::pos.y);
+
+        AddObject(zombieGO);
+    }
 
     for (int i=0; i < (int)objectArray.size(); i++) {
         objectArray[i]->Update(dt);

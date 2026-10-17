@@ -1,13 +1,16 @@
 #include "Sprite.h"
 #include "Game.h"
 #include "Resources.h"
+#include "Camera.h"
 
 Sprite::Sprite()
-    :   texture(nullptr), frameCountW(1), frameCountH(1)
+    :   texture(nullptr), frameCountW(1), frameCountH(1),
+        cameraFollower(false)
 {};
 
 Sprite::Sprite(string file, int frameCountW, int frameCountH)
-    :  texture(nullptr), frameCountW(frameCountW), frameCountH(frameCountH)
+    :  texture(nullptr), frameCountW(frameCountW), frameCountH(frameCountH),
+        cameraFollower(false)
 {
     Open(file);
 };
@@ -72,6 +75,12 @@ void Sprite::Render(int x, int y, int w, int h) {
         h
     };
 
+    if (!cameraFollower)
+    {
+        dstrect.x -= static_cast<int>(Camera::pos.x);
+        dstrect.y -= static_cast<int>(Camera::pos.y);
+    }
+
     int result = SDL_RenderCopy(Game::GetInstance().GetRenderer(), texture, &clipRect, &dstrect);
     if (result != 0) {
         throw std::runtime_error(SDL_GetError());
@@ -93,5 +102,9 @@ bool Sprite::IsOpen() {
     }else {
         return false;
     }
+};
+
+void Sprite::SetCameraFollower(bool cameraFollower){
+    this->cameraFollower = cameraFollower;
 };
 

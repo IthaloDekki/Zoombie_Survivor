@@ -19,12 +19,14 @@ class Sprite
         int GetWidth();
         int GetHeight();
         bool IsOpen();
-
-    private:
+        void SetCameraFollower(bool cameraFollower);
+        
+        private:
         SDL_Texture* texture;
         int width;
         int height;
         SDL_Rect clipRect;
         int frameCountW;
         int frameCountH;
-};
+        bool cameraFollower;
+    };

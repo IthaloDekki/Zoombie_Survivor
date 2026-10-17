@@ -38,3 +38,8 @@ void SpriteRenderer::Render() {
         associated.box.h
     );
 }
+
+void SpriteRenderer::SetCameraFollower(bool cameraFollower)
+{
+    sprite.SetCameraFollower(cameraFollower);
+}
