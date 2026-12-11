@@ -1,9 +1,12 @@
 #include "TileMap.h"
+#include "Camera.h"
 #include <fstream>
+#include <vector>
 
 using namespace std;
 
-TileMap::TileMap(GameObject& associated, string file, TileSet* tileSet) : Component(associated){
+TileMap::TileMap(GameObject& associated, string file, TileSet* tileSet) : Component(associated) {
+    cameraFactors = {0.5f, 1.0f};
     Load(file);
     SetTileSet(tileSet);
 
@@ -16,21 +19,34 @@ void TileMap::Load(string file){
         throw std::runtime_error("Erro ao abrir o mapa: " + file);
     };
 
-    mapFile >> mapWidth;
-    mapFile >> mapHeight;
-    mapFile >> mapDepth;
+    char separator1, separator2, separator3;
+
+    if (!(mapFile >> mapWidth >> separator1
+                >> mapHeight >> separator2
+                >> mapDepth >> separator3)
+        || separator1 != ','
+        || separator2 != ','
+        || separator3 != ',') {
+        throw std::runtime_error("Erro ao ler dimensoes do mapa");
+    }
 
     tileMatrix.resize(mapWidth * mapHeight * mapDepth);
 
-        for (int z = 0; z < mapDepth; z++)
+    for (int z = 0; z < mapDepth; z++)
     {
         for (int y = 0; y < mapHeight; y++)
         {
             for (int x = 0; x < mapWidth; x++)
             {
-                mapFile >> tileMatrix[
-                    x + y * mapWidth + z * mapWidth * mapHeight
-                ];
+                int index = x + y * mapWidth + z * mapWidth * mapHeight;
+
+                if (!(mapFile >> tileMatrix[index])) {
+                    throw std::runtime_error("Erro ao ler tile do mapa");
+                }
+
+                if (mapFile.peek() == ',') {
+                    mapFile.get();
+                }
             }
         }
     }
@@ -75,17 +91,19 @@ void TileMap::RenderLayer(int layer){
             };
         }
     }
+
 };
 
 void TileMap::Render(){
     for (int layer = 0; layer < mapDepth; layer++)
     {
+        tileSet->SetCameraFactor(cameraFactors[layer]);
         RenderLayer(layer);
     };
 };
 
 int TileMap::GetWidth(){
-    return mapWidth;
+    return mapWidth;    
 };
 int TileMap::GetHeight(){
     return mapHeight;

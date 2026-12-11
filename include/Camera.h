@@ -12,4 +12,5 @@ class Camera {
         static Vec2 speed;
     private:
         static GameObject* focus;
+        
 };

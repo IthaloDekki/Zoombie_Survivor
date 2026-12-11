@@ -1,5 +1,6 @@
 #include "Resources.h"
 #include "Game.h"
+#include <SDL2/SDL_image.h>
 
 unordered_map<string, SDL_Texture*> Resources::imageTable;
 unordered_map<string, Mix_Music*> Resources::musicTable;

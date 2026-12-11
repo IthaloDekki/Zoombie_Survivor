@@ -5,12 +5,12 @@
 
 Sprite::Sprite()
     :   texture(nullptr), frameCountW(1), frameCountH(1),
-        cameraFollower(false)
+        cameraFollower(false), cameraFactor(1.0f), flip(SDL_FLIP_NONE), scale(1, 1)
 {};
 
 Sprite::Sprite(string file, int frameCountW, int frameCountH)
     :  texture(nullptr), frameCountW(frameCountW), frameCountH(frameCountH),
-        cameraFollower(false)
+        cameraFollower(false), cameraFactor(1.0f), flip(SDL_FLIP_NONE), scale(1, 1)
 {
     Open(file);
 };
@@ -67,33 +67,32 @@ void Sprite::SetClip(int x, int y, int w, int h) {
     clipRect.h = h;
 };
 
-void Sprite::Render(int x, int y, int w, int h) {
+void Sprite::Render(int x, int y, int w, int h, float angle) {
+
     SDL_Rect dstrect = {
         x,
         y,
-        w,
-        h
+        static_cast<int>(clipRect.w * scale.x),
+        static_cast<int>(clipRect.h * scale.y)
     };
 
     if (!cameraFollower)
     {
-        dstrect.x -= static_cast<int>(Camera::pos.x);
-        dstrect.y -= static_cast<int>(Camera::pos.y);
+        dstrect.x -= static_cast<int>(Camera::pos.x * cameraFactor);
+        dstrect.y -= static_cast<int>(Camera::pos.y * cameraFactor);
     }
 
-    int result = SDL_RenderCopy(Game::GetInstance().GetRenderer(), texture, &clipRect, &dstrect);
+    int result = SDL_RenderCopyEx(Game::GetInstance().GetRenderer(),
+                                  texture, &clipRect, &dstrect,
+                                  angle, nullptr, flip);
     if (result != 0) {
         throw std::runtime_error(SDL_GetError());
     }
 };
 
-int Sprite::GetWidth() {
-    return width / frameCountW;
-};
+int Sprite::GetWidth()  { return (width  / frameCountW) * scale.x; }
 
-int Sprite::GetHeight() {
-    return height / frameCountH;
-};
+int Sprite::GetHeight() { return (height / frameCountH) * scale.y; }
 
 
 bool Sprite::IsOpen() {
@@ -108,3 +107,14 @@ void Sprite::SetCameraFollower(bool cameraFollower){
     this->cameraFollower = cameraFollower;
 };
 
+void Sprite::SetCameraFactor(float factor){
+    cameraFactor = factor;
+};
+
+void Sprite::SetScale(float scaleX, float scaleY) {
+    if (scaleX != 0) scale.x = scaleX; 
+    if (scaleY != 0) scale.y = scaleY;
+}
+
+Vec2 Sprite::GetScale() { return scale; }
+void Sprite::SetFlip(SDL_RendererFlip f) { flip = f; }

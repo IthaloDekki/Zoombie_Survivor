@@ -18,7 +18,6 @@ void Camera::Update(float dt){
 
     if (InputManager::GetInstance().IsKeyDown(SDLK_RIGHT))
     {
-        std::cout << "Seta direita detectada\n";
     }
     if (focus != nullptr) {
 

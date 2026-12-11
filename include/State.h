@@ -1,6 +1,4 @@
 #pragma once
-
-#include "SpriteRenderer.h"
 #include "Music.h"
 #include "GameObject.h"
 #include <vector>
@@ -12,15 +10,19 @@ class State
     public:
         State();
         ~State();
-        void AddObject(GameObject* go);
         bool QuitRequested();
         void LoadAssets();
         void Update(float dt);
         void Render();
+        
+        void Start();
+        weak_ptr<GameObject> AddObject(GameObject* go);
+        weak_ptr<GameObject> GetObjectPtr(GameObject* go);
 
     private:
         Music music;
         bool quitRequested;
-        std::vector<std::unique_ptr<GameObject>> objectArray;
+        bool started;
+        std::vector<std::shared_ptr<GameObject>> objectArray;
 
 };

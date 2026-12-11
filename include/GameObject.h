@@ -29,6 +29,11 @@ class GameObject {
         }
 
         Rect box;
+        
+        void Start();
+        bool started;
+        double angleDeg;
+        int z;
 
         private:
             std::vector<Component*> components;

@@ -38,7 +38,7 @@ void Zombie::Damage(int damage) {
     }
     
     hitSound.Play();
-    hit=true; // arrumar animação de hit, fica pra sempre
+    hit=true; 
     hitTimer.Restart();
     animator.SetAnimation("hit");
 }

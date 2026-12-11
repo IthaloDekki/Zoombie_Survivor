@@ -11,6 +11,8 @@ class TileSet {
         void RenderTile(unsigned index, float x, float y);
         int GetTileWidth();
         int GetTileHeight();
+        void SetCameraFactor(float factor);
+        void DebugCameraFactor();
 
     private:
         Sprite tileSet;

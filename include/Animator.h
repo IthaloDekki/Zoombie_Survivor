@@ -20,4 +20,5 @@ class Animator : public Component {
         float frameTime;
         int currentFrame;
         float timeElapsed;
+        string current;
 };

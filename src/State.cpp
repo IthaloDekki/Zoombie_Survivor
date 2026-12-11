@@ -6,13 +6,17 @@
 #include "TileSet.h"
 #include "InputManager.h"
 #include "Camera.h"
+#include "Character.h"
+#include "PlayerController.h"
+#include <algorithm>
 
 State::State()
     :   music(),
-        quitRequested(false) 
+        quitRequested(false),
+        started(false)
 
 {
-    LoadAssets();
+    std::cout << "State criado\n";
 };
 
 State::~State(){
@@ -20,6 +24,7 @@ State::~State(){
 };
 
 void State::LoadAssets() {
+    std::cout << "LoadAssets chamado\n";
 
     GameObject* bg = new GameObject();
     SpriteRenderer* sr = new SpriteRenderer( // background
@@ -27,6 +32,7 @@ void State::LoadAssets() {
         "resources/img/Background.png"
     );
     bg->AddComponent(sr);
+    bg->z = -2;
     sr->SetCameraFollower(true);
     AddObject(bg);
 
@@ -44,20 +50,31 @@ void State::LoadAssets() {
             tileSet
         )
     );
+    mapGO->z = -1;
     mapGO->box.x = 0;
     mapGO->box.y = 0;
 
     AddObject(mapGO);
 
+    
+    GameObject* ch = new GameObject();
+    Character* character = new Character(*ch, "resources/img/Player.png");
+    ch->AddComponent(character);
+    ch->AddComponent(new PlayerController(*ch));
+    
+    ch->box.x = 1280 - ch->box.w / 2;
+    ch->box.y = 1280 - ch->box.h / 2;
+    
+    Character::player = character;
+    AddObject(ch);
+    
+    Camera::Follow(ch);
     music.Open("resources/audio/BGM.wav"); // definir na classe Music
     music.Play();
 };
 
 void State::Update(float dt) {
-    if (InputManager::GetInstance().KeyPress(SDLK_SPACE))
-    {
-        std::cout << "SPACE detectado\n";
-    }
+
 
     Camera::Update(dt);
 
@@ -95,16 +112,56 @@ void State::Update(float dt) {
 };
 
 void State::Render() {
-    for (int i=0; i < (int)objectArray.size(); i++) {
-        objectArray[i]->Render();
-    };
-};
+    std::vector<GameObject*> order;
+    order.reserve(objectArray.size());
+    for (unsigned i = 0; i < objectArray.size(); i++) {
+        order.push_back(objectArray[i].get());
+    }
 
-void State::AddObject(GameObject* go) {
-    objectArray.emplace_back(go);
+    std::stable_sort(order.begin(), order.end(),
+        [](GameObject* a, GameObject* b) {
+            if (a->z != b->z) return a->z < b->z;               // camada primeiro
+            return a->box.y + a->box.h < b->box.y + b->box.h;   // depois o pé
+        });
+
+    for (unsigned i = 0; i < order.size(); i++) {
+        order[i]->Render();
+    }
 }
+
+weak_ptr<GameObject> State::AddObject(GameObject* go) {
+    shared_ptr<GameObject> sharedGo(go);
+
+    objectArray.push_back(sharedGo);
+
+    if (started){
+        go->Start();
+    };
+
+    return weak_ptr<GameObject> (sharedGo);
+};
 
 bool State::QuitRequested() {
     return quitRequested;
-}
+};
 
+void State::Start(){
+    std::cout << "State::Start chamado\n";
+    LoadAssets();
+
+    for(unsigned i=0; i < objectArray.size(); i++){
+        objectArray[i]->Start();
+    };
+
+    started=true;
+};
+
+weak_ptr<GameObject> State::GetObjectPtr(GameObject* go) {
+    for (unsigned i=0; i < objectArray.size(); i++) {
+        if (objectArray[i].get() == go) {
+            return weak_ptr<GameObject>(objectArray[i]);
+        };
+    };
+
+    return weak_ptr<GameObject>();
+};

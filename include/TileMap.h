@@ -7,6 +7,7 @@
 #include "TileSet.h"
 #include "Component.h"
 #include <memory>
+#include <vector>
 using namespace std;
 
 class TileMap : public Component {
@@ -28,6 +29,7 @@ class TileMap : public Component {
         int mapWidth;
         int mapHeight;
         int mapDepth;
+        vector<float> cameraFactors;
 };
 
 #endif
