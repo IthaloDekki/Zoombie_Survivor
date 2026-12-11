@@ -315,7 +315,10 @@ dep/Gun.d bin/Gun.o: src/Gun.cpp /usr/include/stdc-predef.h include/Gun.h \
  include/Sprite.h include/SDL_include.h /usr/include/SDL2/SDL_image.h \
  /usr/include/SDL2/SDL.h include/GameObject.h include/Rect.h \
  include/Game.h include/State.h include/Music.h include/GameObject.h \
- include/Bullet.h
+ include/Bullet.h include/Character.h /usr/include/c++/16/queue \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
+ /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
+ /usr/include/c++/16/bits/stl_queue.h
 /usr/include/stdc-predef.h:
 include/Gun.h:
 include/Component.h:
@@ -752,3 +755,10 @@ include/State.h:
 include/Music.h:
 include/GameObject.h:
 include/Bullet.h:
+include/Character.h:
+/usr/include/c++/16/queue:
+/usr/include/c++/16/deque:
+/usr/include/c++/16/bits/stl_deque.h:
+/usr/include/c++/16/bits/deque.tcc:
+/usr/include/c++/16/bits/stl_heap.h:
+/usr/include/c++/16/bits/stl_queue.h:

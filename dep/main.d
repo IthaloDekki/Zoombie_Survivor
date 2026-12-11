@@ -289,8 +289,9 @@ dep/main.d bin/main.o: src/main.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc include/Rect.h include/Component.h \
- /usr/include/c++/16/memory /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/bits/vector.tcc include/Rect.h include/Vec2.h \
+ include/Component.h /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
  /usr/include/c++/16/bits/stl_raw_storage_iter.h \
  /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
  /usr/include/c++/16/bits/uses_allocator.h \
@@ -704,6 +705,7 @@ include/GameObject.h:
 /usr/include/c++/16/bits/stl_bvector.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/Rect.h:
+include/Vec2.h:
 include/Component.h:
 /usr/include/c++/16/memory:
 /usr/include/c++/16/bits/stl_tempbuf.h:

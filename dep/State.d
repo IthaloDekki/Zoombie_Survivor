@@ -161,8 +161,9 @@ dep/State.d bin/State.o: src/State.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc include/Rect.h include/Component.h \
- /usr/include/c++/16/memory /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/bits/vector.tcc include/Rect.h include/Vec2.h \
+ include/Component.h /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
  /usr/include/c++/16/bits/stl_raw_storage_iter.h \
  /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
  /usr/include/c++/16/bits/uses_allocator.h \
@@ -306,8 +307,8 @@ dep/State.d bin/State.o: src/State.cpp /usr/include/stdc-predef.h \
  /usr/include/SDL2/SDL_system.h /usr/include/SDL2/SDL_timer.h \
  /usr/include/SDL2/SDL_locale.h /usr/include/SDL2/SDL_misc.h \
  include/Sprite.h /usr/include/SDL2/SDL_image.h /usr/include/SDL2/SDL.h \
- include/Vec2.h include/Zombie.h include/SpriteRenderer.h \
- include/Animator.h include/Animation.h /usr/include/c++/16/unordered_map \
+ include/Zombie.h include/SpriteRenderer.h include/Animator.h \
+ include/Animation.h /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
  /usr/include/c++/16/bits/hashtable.h \
  /usr/include/c++/16/bits/hashtable_policy.h \
@@ -320,7 +321,8 @@ dep/State.d bin/State.o: src/State.cpp /usr/include/stdc-predef.h \
  include/PlayerController.h /usr/include/c++/16/algorithm \
  /usr/include/c++/16/bits/stl_algo.h \
  /usr/include/c++/16/bits/algorithmfwd.h \
- /usr/include/c++/16/bits/uniform_int_dist.h
+ /usr/include/c++/16/bits/uniform_int_dist.h include/Collider.h \
+ include/Collision.h include/WaveSpawner.h
 /usr/include/stdc-predef.h:
 include/State.h:
 include/Music.h:
@@ -573,6 +575,7 @@ include/GameObject.h:
 /usr/include/c++/16/bits/stl_bvector.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/Rect.h:
+include/Vec2.h:
 include/Component.h:
 /usr/include/c++/16/memory:
 /usr/include/c++/16/bits/stl_tempbuf.h:
@@ -743,7 +746,6 @@ include/Game.h:
 include/Sprite.h:
 /usr/include/SDL2/SDL_image.h:
 /usr/include/SDL2/SDL.h:
-include/Vec2.h:
 include/Zombie.h:
 include/SpriteRenderer.h:
 include/Animator.h:
@@ -772,3 +774,6 @@ include/PlayerController.h:
 /usr/include/c++/16/bits/stl_algo.h:
 /usr/include/c++/16/bits/algorithmfwd.h:
 /usr/include/c++/16/bits/uniform_int_dist.h:
+include/Collider.h:
+include/Collision.h:
+include/WaveSpawner.h:

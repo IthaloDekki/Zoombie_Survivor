@@ -3,6 +3,8 @@
 #include "InputManager.h"
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
+#include <cstdlib>
+#include <ctime>
 
 
 Game* Game::instance = nullptr;
@@ -16,6 +18,8 @@ Game::Game(string title, int width, int height)
     };
 
     instance = this;
+
+    srand(time(NULL));
 
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER) != 0)
     {

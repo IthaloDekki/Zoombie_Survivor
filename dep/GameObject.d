@@ -45,7 +45,7 @@ dep/GameObject.d bin/GameObject.o: src/GameObject.cpp \
  /usr/include/c++/16/bits/hash_bytes.h \
  /usr/include/c++/16/bits/range_access.h \
  /usr/include/c++/16/bits/erase_if.h /usr/include/c++/16/bits/vector.tcc \
- include/Rect.h include/Component.h
+ include/Rect.h include/Vec2.h include/Component.h
 /usr/include/stdc-predef.h:
 include/GameObject.h:
 /usr/include/c++/16/vector:
@@ -104,4 +104,5 @@ include/GameObject.h:
 /usr/include/c++/16/bits/erase_if.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/Rect.h:
+include/Vec2.h:
 include/Component.h:

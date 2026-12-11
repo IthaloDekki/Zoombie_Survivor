@@ -3,6 +3,7 @@
 #include "GameObject.h"
 #include "Game.h"
 #include "Bullet.h"
+#include "Character.h"
 #include <cmath>
 #include <string>
 
@@ -10,6 +11,8 @@ static const float GUN_DISTANCE = 40.0f;   // distância da arma ao centro do co
 static const float TIME_SHOT    = 0.3f;    // estado 1: entre atirar e recarregar
 static const float TIME_RELOAD  = 0.5f;    // estado 2: recarregando
 static const float TIME_READY   = 0.2f;    // estado 3: recarregada, ainda não pronta
+static const int   PELLETS = 3;      // número de projéteis (use ímpar)
+static const float SPREAD  = 0.12f;  // abertura entre eles, em radianos (~7°)
 
 Gun::Gun(GameObject& associated, weak_ptr<GameObject> character)
     : Component(associated),
@@ -97,14 +100,21 @@ void Gun::Shoot(Vec2 target) {
     Vec2 muzzlePos(gunCenter.x + muzzleDist * std::cos(angle),
                    gunCenter.y + muzzleDist * std::sin(angle));
 
-    GameObject* bulletGO = new GameObject();
-    Bullet* bullet = new Bullet(*bulletGO, angle, 700.0f, 15, 1000.0f);
-    bulletGO->AddComponent(bullet);
+        Character* shooter = charGO->GetComponent<Character>();
+    bool targetsPlayer = (shooter != Character::player);
 
-    bulletGO->box.x = muzzlePos.x - bulletGO->box.w / 2.0f;
-    bulletGO->box.y = muzzlePos.y - bulletGO->box.h / 2.0f;
+    for (int i = 0; i < PELLETS; i++) {
+        float pelletAngle = angle + (i - PELLETS / 2) * SPREAD;
 
-    bulletGO->angleDeg = angle * 180.0 / M_PI;
+        GameObject* bulletGO = new GameObject();
+        Bullet* bullet = new Bullet(*bulletGO, pelletAngle, 700.0f, 15, 1000.0f, targetsPlayer);
+        bulletGO->AddComponent(bullet);
 
-    Game::GetInstance().GetState().AddObject(bulletGO);
+        bulletGO->box.x = muzzlePos.x - bulletGO->box.w / 2.0f;
+        bulletGO->box.y = muzzlePos.y - bulletGO->box.h / 2.0f;
+        bulletGO->angleDeg = pelletAngle * 180.0 / M_PI;
+
+        Game::GetInstance().GetState().AddObject(bulletGO);
+    }
+    
 }

@@ -137,7 +137,7 @@ dep/TileMap.d bin/TileMap.o: src/TileMap.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc include/GameObject.h include/Rect.h \
- include/Component.h include/TileSet.h include/Sprite.h \
+ include/Vec2.h include/Component.h include/TileSet.h include/Sprite.h \
  include/SDL_include.h /usr/include/SDL2/SDL_image.h \
  /usr/include/SDL2/SDL.h /usr/include/SDL2/SDL_main.h \
  /usr/include/SDL2/SDL_stdinc.h /usr/include/SDL2/SDL_config.h \
@@ -292,7 +292,7 @@ dep/TileMap.d bin/TileMap.o: src/TileMap.cpp /usr/include/stdc-predef.h \
  /usr/include/SDL2/SDL_render.h /usr/include/SDL2/SDL_shape.h \
  /usr/include/SDL2/SDL_system.h /usr/include/SDL2/SDL_timer.h \
  /usr/include/SDL2/SDL_version.h /usr/include/SDL2/SDL_locale.h \
- /usr/include/SDL2/SDL_misc.h include/Vec2.h /usr/include/c++/16/memory \
+ /usr/include/SDL2/SDL_misc.h /usr/include/c++/16/memory \
  /usr/include/c++/16/bits/stl_tempbuf.h \
  /usr/include/c++/16/bits/stl_raw_storage_iter.h \
  /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
@@ -515,6 +515,7 @@ include/TileMap.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/GameObject.h:
 include/Rect.h:
+include/Vec2.h:
 include/Component.h:
 include/TileSet.h:
 include/Sprite.h:
@@ -712,7 +713,6 @@ include/SDL_include.h:
 /usr/include/SDL2/SDL_version.h:
 /usr/include/SDL2/SDL_locale.h:
 /usr/include/SDL2/SDL_misc.h:
-include/Vec2.h:
 /usr/include/c++/16/memory:
 /usr/include/c++/16/bits/stl_tempbuf.h:
 /usr/include/c++/16/bits/stl_raw_storage_iter.h:

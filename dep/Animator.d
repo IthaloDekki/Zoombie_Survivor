@@ -255,9 +255,9 @@ dep/Animator.d bin/Animator.o: src/Animator.cpp \
  /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc include/Rect.h \
+ /usr/include/c++/16/bits/vector.tcc include/Rect.h include/Vec2.h \
  include/SpriteRenderer.h include/Sprite.h include/SDL_include.h \
- /usr/include/SDL2/SDL_image.h /usr/include/SDL2/SDL.h include/Vec2.h \
+ /usr/include/SDL2/SDL_image.h /usr/include/SDL2/SDL.h \
  /usr/include/c++/16/iostream /usr/include/c++/16/ostream \
  /usr/include/c++/16/bits/ostream.h /usr/include/c++/16/ios \
  /usr/include/c++/16/exception /usr/include/c++/16/bits/exception_ptr.h \
@@ -643,12 +643,12 @@ include/GameObject.h:
 /usr/include/c++/16/bits/stl_bvector.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/Rect.h:
+include/Vec2.h:
 include/SpriteRenderer.h:
 include/Sprite.h:
 include/SDL_include.h:
 /usr/include/SDL2/SDL_image.h:
 /usr/include/SDL2/SDL.h:
-include/Vec2.h:
 /usr/include/c++/16/iostream:
 /usr/include/c++/16/ostream:
 /usr/include/c++/16/bits/ostream.h:

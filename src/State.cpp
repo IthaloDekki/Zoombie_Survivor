@@ -9,6 +9,9 @@
 #include "Character.h"
 #include "PlayerController.h"
 #include <algorithm>
+#include "Collider.h"
+#include "Collision.h"
+#include "WaveSpawner.h"
 
 State::State()
     :   music(),
@@ -67,10 +70,15 @@ void State::LoadAssets() {
     
     Character::player = character;
     AddObject(ch);
+
     
     Camera::Follow(ch);
     music.Open("resources/audio/BGM.wav"); // definir na classe Music
     music.Play();
+    
+    GameObject* spawnerGO = new GameObject();
+    spawnerGO->AddComponent(new WaveSpawner(*spawnerGO));
+    AddObject(spawnerGO);
 };
 
 void State::Update(float dt) {
@@ -102,6 +110,24 @@ void State::Update(float dt) {
     for (int i=0; i < (int)objectArray.size(); i++) {
         objectArray[i]->Update(dt);
     };
+
+    for (int i = 0; i < (int)objectArray.size(); i++) {
+        Collider* colA = objectArray[i]->GetComponent<Collider>();
+        if (colA == nullptr) continue;
+
+        for (int j = i + 1; j < (int)objectArray.size(); j++) {
+            Collider* colB = objectArray[j]->GetComponent<Collider>();
+            if (colB == nullptr) continue;
+
+            float angleA = objectArray[i]->angleDeg * M_PI / 180.0f;
+            float angleB = objectArray[j]->angleDeg * M_PI / 180.0f;
+
+            if (Collision::IsColliding(colA->box, colB->box, angleA, angleB)) {
+                objectArray[i]->NotifyCollision(*objectArray[j]);
+                objectArray[j]->NotifyCollision(*objectArray[i]);
+            }
+        }
+    }
 
     for (int i=0; i < (int)objectArray.size(); i++) {
         if (objectArray[i]->IsDead()){

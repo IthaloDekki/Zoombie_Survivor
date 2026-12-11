@@ -3,6 +3,13 @@
 #include "Animator.h"
 #include "InputManager.h"
 #include "Camera.h"
+#include "Collider.h"
+#include "Character.h"
+#include <cmath>
+#include <Bullet.h>
+
+
+int Zombie::count = 0;
 
 Zombie::Zombie(GameObject& associated)
     : Component(associated),  
@@ -14,11 +21,18 @@ Zombie::Zombie(GameObject& associated)
     SpriteRenderer* sr = new SpriteRenderer(associated, "resources/img/Enemy.png", 3, 2);
     associated.AddComponent(sr);
 
+    count++;
+
     animator.AddAnimation("hit", Animation(4, 4, 0));
-    animator.AddAnimation("walking", Animation(0, 3, 10));
+    animator.AddAnimation("walking", Animation(0, 3, 0.15f));
     animator.AddAnimation("dead", Animation(5, 5, 0));
+    animator.AddAnimation("walkingLeft", Animation(0, 3, 10, SDL_FLIP_HORIZONTAL));
 
     animator.SetAnimation("walking");
+}
+
+Zombie::~Zombie(){
+    count--;
 }
 
 void Zombie::Damage(int damage) {
@@ -34,6 +48,11 @@ void Zombie::Damage(int damage) {
         deathSound.Play(1);
         animator.SetAnimation("dead");
         deathTimer.Restart();
+
+        Collider* col = associated.GetComponent<Collider>();
+        if (col != nullptr) {
+            associated.RemoveComponent(col);
+        }
         return;        
     }
     
@@ -65,23 +84,32 @@ void Zombie::Update(float dt) {
         };
     };
 
-    if (InputManager::GetInstance().MousePress(SDL_BUTTON_LEFT))
-    {
-        
-        int mouseX = InputManager::GetInstance().GetMouseX() 
-                        + static_cast<int>(Camera::pos.x);
-        int mouseY = InputManager::GetInstance().GetMouseY()
-                        + static_cast<int>(Camera::pos.y);
+    if (Character::player != nullptr) {
+        Vec2 myCenter(associated.box.x + associated.box.w / 2,
+                      associated.box.y + associated.box.h / 2);
+        Vec2 dir = Character::player->GetPosition() - myCenter;
+        float dist = std::sqrt(dir.x * dir.x + dir.y * dir.y);
 
-        if (mouseX >= associated.box.x &&
-            mouseX <= associated.box.x + associated.box.w &&
-            mouseY >= associated.box.y &&
-            mouseY <= associated.box.y + associated.box.h)
-        {
-            Damage(10);
+        if (dist > 1.0f) {
+            if (!hit) {
+                animator.SetAnimation(dir.x < 0 ? "walkingLeft" : "walking");
+            }
+            associated.box.x += dir.x / dist * 80.0f * dt;
+            associated.box.y += dir.y / dist * 80.0f * dt;
         }
     }
 
 }
 
 void Zombie::Render() {}
+
+void Zombie::NotifyCollision(GameObject& other){
+    Bullet* bullet = other.GetComponent<Bullet>();
+    if (bullet != nullptr) {
+        Damage(bullet->GetDamage());
+    }
+}
+
+void Zombie::Start(){
+    associated.AddComponent(new Collider(associated));
+}

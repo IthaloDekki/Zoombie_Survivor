@@ -11,6 +11,10 @@ class Zombie : public Component {
         void Damage(int damage);
         void Update(float dt);
         void Render();
+        void NotifyCollision(GameObject& other) override;
+        ~Zombie();
+        static int count;
+        void Start() override;
 
     private:
         Sound deathSound;

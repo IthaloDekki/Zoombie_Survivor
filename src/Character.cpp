@@ -5,12 +5,16 @@
 #include "Gun.h"
 #include "State.h"
 #include "Game.h"
+#include "Collider.h"
+#include "Zombie.h"
+#include "Camera.h"
 #include <cmath>
-
+#include <Bullet.h>
+#include <iostream>
 
 Character::Character(GameObject& associated, string sprite)
     : Component(associated), speed(0.0f, 0.0f), linearSpeed(200), hp(100),
-      deathTimer(), animator(associated), facingLeft(false)
+      deathTimer(), animator(associated), facingLeft(false)      
 {
     SpriteRenderer* sr = new SpriteRenderer(associated, sprite, 3, 4);   // 4 linhas
     associated.AddComponent(sr);
@@ -22,6 +26,9 @@ Character::Character(GameObject& associated, string sprite)
     animator.AddAnimation("dead",        Animation(10, 10, 0));
 
     animator.SetAnimation("idle");
+
+    hitSound.Open("resources/audio/Hit1.wav");
+    deathSound.Open("resources/audio/Dead.wav");
 };
 
 Character::~Character(){
@@ -42,10 +49,13 @@ void Character::Start(){
 
     gun = state.AddObject(gunGo);
 
+    associated.AddComponent(new Collider(associated));
+
 };
 
 
 void Character::Update(float dt) {
+    damageCooldown.Update(dt);
     speed = Vec2(0, 0);   
 
     
@@ -108,3 +118,39 @@ Character* Character::player = nullptr;
 Character::Command::Command(CommandType type, float x, float y)
     : type(type), pos(x, y)
 {};
+
+void Character::TakeDamage(int damage){
+    hp -= damage;
+
+    if (hp <= 0) {
+        deathSound.Play();
+        if (this == player) Camera::Unfollow();
+    } else {
+        hitSound.Play();
+    }
+};
+
+void Character::NotifyCollision(GameObject& other){
+    if (hp <= 0) return;   
+
+    Bullet* bullet = other.GetComponent<Bullet>();
+    if (bullet != nullptr) {
+        bool iAmPlayer = (this == player);
+        if (bullet->targetsPlayer == iAmPlayer) {
+            TakeDamage(bullet->GetDamage());
+        }
+        return;
+    }
+
+    if (this == player && other.GetComponent<Zombie>() != nullptr) {
+        if (damageCooldown.Get() >= 1.0f) {
+            TakeDamage(10);
+            damageCooldown.Restart();
+        }
+    }
+};
+
+Vec2 Character::GetPosition(){
+    return Vec2(associated.box.x + associated.box.w / 2,
+                associated.box.y + associated.box.h / 2);
+};

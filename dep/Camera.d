@@ -45,7 +45,7 @@ dep/Camera.d bin/Camera.o: src/Camera.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/hash_bytes.h \
  /usr/include/c++/16/bits/range_access.h \
  /usr/include/c++/16/bits/erase_if.h /usr/include/c++/16/bits/vector.tcc \
- include/Rect.h include/Component.h include/Vec2.h include/Game.h \
+ include/Rect.h include/Vec2.h include/Component.h include/Game.h \
  /usr/include/SDL2/SDL.h /usr/include/SDL2/SDL_main.h \
  /usr/include/SDL2/SDL_stdinc.h /usr/include/SDL2/SDL_config.h \
  /usr/include/SDL2/SDL_config-x86_64.h /usr/include/SDL2/SDL_platform.h \
@@ -370,8 +370,8 @@ include/GameObject.h:
 /usr/include/c++/16/bits/erase_if.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/Rect.h:
-include/Component.h:
 include/Vec2.h:
+include/Component.h:
 include/Game.h:
 /usr/include/SDL2/SDL.h:
 /usr/include/SDL2/SDL_main.h:

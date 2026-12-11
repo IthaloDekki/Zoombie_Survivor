@@ -301,7 +301,23 @@ dep/Zombie.d bin/Zombie.o: src/Zombie.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc include/Rect.h \
- include/InputManager.h include/Camera.h include/GameObject.h
+ include/InputManager.h include/Camera.h include/GameObject.h \
+ include/Collider.h include/Character.h /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/bits/stl_raw_storage_iter.h \
+ /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
+ /usr/include/c++/16/bits/unique_ptr.h \
+ /usr/include/c++/16/bits/shared_ptr.h \
+ /usr/include/c++/16/bits/shared_ptr_base.h \
+ /usr/include/c++/16/bits/allocated_ptr.h \
+ /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/ext/concurrence.h \
+ /usr/include/c++/16/bits/shared_ptr_atomic.h \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/backward/auto_ptr.h /usr/include/c++/16/queue \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
+ /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
+ /usr/include/c++/16/bits/stl_queue.h include/Bullet.h
 /usr/include/stdc-predef.h:
 include/Zombie.h:
 include/Component.h:
@@ -721,3 +737,27 @@ include/Rect.h:
 include/InputManager.h:
 include/Camera.h:
 include/GameObject.h:
+include/Collider.h:
+include/Character.h:
+/usr/include/c++/16/memory:
+/usr/include/c++/16/bits/stl_tempbuf.h:
+/usr/include/c++/16/bits/stl_raw_storage_iter.h:
+/usr/include/c++/16/bits/align.h:
+/usr/include/c++/16/bit:
+/usr/include/c++/16/bits/unique_ptr.h:
+/usr/include/c++/16/bits/shared_ptr.h:
+/usr/include/c++/16/bits/shared_ptr_base.h:
+/usr/include/c++/16/bits/allocated_ptr.h:
+/usr/include/c++/16/bits/refwrap.h:
+/usr/include/c++/16/ext/concurrence.h:
+/usr/include/c++/16/bits/shared_ptr_atomic.h:
+/usr/include/c++/16/bits/atomic_base.h:
+/usr/include/c++/16/bits/atomic_lockfree_defines.h:
+/usr/include/c++/16/backward/auto_ptr.h:
+/usr/include/c++/16/queue:
+/usr/include/c++/16/deque:
+/usr/include/c++/16/bits/stl_deque.h:
+/usr/include/c++/16/bits/deque.tcc:
+/usr/include/c++/16/bits/stl_heap.h:
+/usr/include/c++/16/bits/stl_queue.h:
+include/Bullet.h:

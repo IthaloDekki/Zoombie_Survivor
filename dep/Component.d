@@ -45,7 +45,7 @@ dep/Component.d bin/Component.o: src/Component.cpp \
  /usr/include/c++/16/bits/hash_bytes.h \
  /usr/include/c++/16/bits/range_access.h \
  /usr/include/c++/16/bits/erase_if.h /usr/include/c++/16/bits/vector.tcc \
- include/Rect.h
+ include/Rect.h include/Vec2.h
 /usr/include/stdc-predef.h:
 include/Component.h:
 include/GameObject.h:
@@ -105,3 +105,4 @@ include/GameObject.h:
 /usr/include/c++/16/bits/erase_if.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/Rect.h:
+include/Vec2.h:

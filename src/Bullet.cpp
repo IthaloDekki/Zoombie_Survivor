@@ -2,10 +2,13 @@
 #include "GameObject.h"
 #include "SpriteRenderer.h"
 #include "Vec2.h"
+#include "Collider.h"
+#include "Character.h"
+#include "Zombie.h"
 #include <cmath>
 
 using namespace std;
-Bullet::Bullet(GameObject& associated, float angle, float speed, int damage,float maxDistance)
+Bullet::Bullet(GameObject& associated, float angle, float speed, int damage,float maxDistance, bool targetsPlayer)
     :   Component(associated)
 {
     SpriteRenderer* sr = new SpriteRenderer(
@@ -20,6 +23,7 @@ Bullet::Bullet(GameObject& associated, float angle, float speed, int damage,floa
 
     this->distanceLeft = maxDistance;
     this->damage = damage;
+    this->targetsPlayer = targetsPlayer;
 };
 
 void Bullet::Update(float dt){
@@ -38,4 +42,22 @@ void Bullet::Render() {}
 
 int Bullet::GetDamage() {
     return damage;
+}
+
+void Bullet::NotifyCollision(GameObject& other){
+    Character* ch = other.GetComponent<Character>();
+    if (ch != nullptr) {
+        bool hitIsPlayer = (ch == Character::player);
+        if (hitIsPlayer == targetsPlayer) {
+            associated.RequestDelete();
+        }
+        return;
+    }
+    if (other.GetComponent<Zombie>() != nullptr) {
+        associated.RequestDelete();
+    }
+};
+
+void Bullet::Start(){
+    associated.AddComponent(new Collider(associated));
 }

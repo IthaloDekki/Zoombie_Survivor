@@ -34,6 +34,7 @@ class GameObject {
         bool started;
         double angleDeg;
         int z;
+        void NotifyCollision(GameObject& other);
 
         private:
             std::vector<Component*> components;

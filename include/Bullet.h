@@ -9,12 +9,16 @@ class Bullet : public Component {
             float angle,
             float speed,
             int damage,
-            float maxDistance
+            float maxDistance,
+            bool targetsPlayer = false
         );
 
         void Update(float dt);
         void Render();
         int GetDamage();
+        void NotifyCollision(GameObject& other) override;
+        bool targetsPlayer;
+        void Start() override;
 
     private:
         Vec2 speed;

@@ -290,7 +290,32 @@ dep/Bullet.d bin/Bullet.o: src/Bullet.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/basic_ios.tcc \
  /usr/include/c++/16/bits/ostream_print.h \
  /usr/include/c++/16/bits/ostream.tcc /usr/include/c++/16/istream \
- /usr/include/c++/16/bits/istream.tcc
+ /usr/include/c++/16/bits/istream.tcc include/Collider.h \
+ include/Character.h include/Animator.h include/Animation.h \
+ /usr/include/SDL2/SDL.h /usr/include/c++/16/unordered_map \
+ /usr/include/c++/16/bits/unordered_map.h \
+ /usr/include/c++/16/bits/hashtable.h \
+ /usr/include/c++/16/bits/hashtable_policy.h /usr/include/c++/16/tuple \
+ /usr/include/c++/16/bits/uses_allocator.h \
+ /usr/include/c++/16/bits/invoke.h \
+ /usr/include/c++/16/ext/aligned_buffer.h \
+ /usr/include/c++/16/bits/enable_special_members.h include/Timer.h \
+ include/Sound.h /usr/include/SDL2/SDL_mixer.h /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/bits/stl_raw_storage_iter.h \
+ /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
+ /usr/include/c++/16/bits/unique_ptr.h \
+ /usr/include/c++/16/bits/shared_ptr.h \
+ /usr/include/c++/16/bits/shared_ptr_base.h \
+ /usr/include/c++/16/bits/allocated_ptr.h \
+ /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/ext/concurrence.h \
+ /usr/include/c++/16/bits/shared_ptr_atomic.h \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/backward/auto_ptr.h /usr/include/c++/16/queue \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
+ /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
+ /usr/include/c++/16/bits/stl_queue.h include/Zombie.h
 /usr/include/stdc-predef.h:
 include/Bullet.h:
 include/Component.h:
@@ -692,3 +717,42 @@ include/SDL_include.h:
 /usr/include/c++/16/bits/ostream.tcc:
 /usr/include/c++/16/istream:
 /usr/include/c++/16/bits/istream.tcc:
+include/Collider.h:
+include/Character.h:
+include/Animator.h:
+include/Animation.h:
+/usr/include/SDL2/SDL.h:
+/usr/include/c++/16/unordered_map:
+/usr/include/c++/16/bits/unordered_map.h:
+/usr/include/c++/16/bits/hashtable.h:
+/usr/include/c++/16/bits/hashtable_policy.h:
+/usr/include/c++/16/tuple:
+/usr/include/c++/16/bits/uses_allocator.h:
+/usr/include/c++/16/bits/invoke.h:
+/usr/include/c++/16/ext/aligned_buffer.h:
+/usr/include/c++/16/bits/enable_special_members.h:
+include/Timer.h:
+include/Sound.h:
+/usr/include/SDL2/SDL_mixer.h:
+/usr/include/c++/16/memory:
+/usr/include/c++/16/bits/stl_tempbuf.h:
+/usr/include/c++/16/bits/stl_raw_storage_iter.h:
+/usr/include/c++/16/bits/align.h:
+/usr/include/c++/16/bit:
+/usr/include/c++/16/bits/unique_ptr.h:
+/usr/include/c++/16/bits/shared_ptr.h:
+/usr/include/c++/16/bits/shared_ptr_base.h:
+/usr/include/c++/16/bits/allocated_ptr.h:
+/usr/include/c++/16/bits/refwrap.h:
+/usr/include/c++/16/ext/concurrence.h:
+/usr/include/c++/16/bits/shared_ptr_atomic.h:
+/usr/include/c++/16/bits/atomic_base.h:
+/usr/include/c++/16/bits/atomic_lockfree_defines.h:
+/usr/include/c++/16/backward/auto_ptr.h:
+/usr/include/c++/16/queue:
+/usr/include/c++/16/deque:
+/usr/include/c++/16/bits/stl_deque.h:
+/usr/include/c++/16/bits/deque.tcc:
+/usr/include/c++/16/bits/stl_heap.h:
+/usr/include/c++/16/bits/stl_queue.h:
+include/Zombie.h:

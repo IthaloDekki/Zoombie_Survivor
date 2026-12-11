@@ -289,8 +289,9 @@ dep/Game.d bin/Game.o: src/Game.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc include/Rect.h include/Component.h \
- /usr/include/c++/16/memory /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/bits/vector.tcc include/Rect.h include/Vec2.h \
+ include/Component.h /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
  /usr/include/c++/16/bits/stl_raw_storage_iter.h \
  /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
  /usr/include/c++/16/bits/uses_allocator.h \
@@ -310,7 +311,8 @@ dep/Game.d bin/Game.o: src/Game.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/hashtable.h \
  /usr/include/c++/16/bits/hashtable_policy.h \
  /usr/include/c++/16/bits/enable_special_members.h include/InputManager.h \
- /usr/include/SDL2/SDL_image.h /usr/include/SDL2/SDL.h
+ /usr/include/SDL2/SDL_image.h /usr/include/SDL2/SDL.h \
+ /usr/include/c++/16/ctime
 /usr/include/stdc-predef.h:
 include/Game.h:
 /usr/include/SDL2/SDL.h:
@@ -710,6 +712,7 @@ include/GameObject.h:
 /usr/include/c++/16/bits/stl_bvector.h:
 /usr/include/c++/16/bits/vector.tcc:
 include/Rect.h:
+include/Vec2.h:
 include/Component.h:
 /usr/include/c++/16/memory:
 /usr/include/c++/16/bits/stl_tempbuf.h:
@@ -740,3 +743,4 @@ include/Resources.h:
 include/InputManager.h:
 /usr/include/SDL2/SDL_image.h:
 /usr/include/SDL2/SDL.h:
+/usr/include/c++/16/ctime:

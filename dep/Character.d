@@ -252,19 +252,13 @@ dep/Character.d bin/Character.o: src/Character.cpp \
  /usr/include/c++/16/bits/invoke.h \
  /usr/include/c++/16/ext/aligned_buffer.h \
  /usr/include/c++/16/bits/enable_special_members.h include/Vec2.h \
- include/Timer.h /usr/include/c++/16/vector \
- /usr/include/c++/16/bits/stl_uninitialized.h \
- /usr/include/c++/16/bits/stl_vector.h \
- /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/memory \
- /usr/include/c++/16/bits/stl_tempbuf.h \
- /usr/include/c++/16/bits/stl_raw_storage_iter.h \
- /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
- /usr/include/c++/16/bits/unique_ptr.h \
- /usr/include/c++/16/bits/shared_ptr.h \
- /usr/include/c++/16/bits/shared_ptr_base.h /usr/include/c++/16/typeinfo \
- /usr/include/c++/16/bits/allocated_ptr.h \
- /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/ext/atomicity.h \
+ include/Timer.h include/Sound.h /usr/include/c++/16/iostream \
+ /usr/include/c++/16/ostream /usr/include/c++/16/bits/ostream.h \
+ /usr/include/c++/16/ios /usr/include/c++/16/exception \
+ /usr/include/c++/16/bits/exception_ptr.h \
+ /usr/include/c++/16/bits/cxxabi_init_exception.h \
+ /usr/include/c++/16/typeinfo /usr/include/c++/16/bits/nested_exception.h \
+ /usr/include/c++/16/bits/ios_base.h /usr/include/c++/16/ext/atomicity.h \
  /usr/include/c++/16/x86_64-redhat-linux/bits/gthr.h \
  /usr/include/c++/16/x86_64-redhat-linux/bits/gthr-default.h \
  /usr/include/pthread.h /usr/include/sched.h /usr/include/bits/sched.h \
@@ -280,21 +274,7 @@ dep/Character.d bin/Character.o: src/Character.cpp \
  /usr/include/bits/types/struct_itimerspec.h /usr/include/bits/setjmp.h \
  /usr/include/bits/types/struct___jmp_buf_tag.h \
  /usr/include/c++/16/x86_64-redhat-linux/bits/atomic_word.h \
- /usr/include/sys/single_threaded.h /usr/include/c++/16/ext/concurrence.h \
- /usr/include/c++/16/exception /usr/include/c++/16/bits/exception_ptr.h \
- /usr/include/c++/16/bits/cxxabi_init_exception.h \
- /usr/include/c++/16/bits/nested_exception.h \
- /usr/include/c++/16/bits/shared_ptr_atomic.h \
- /usr/include/c++/16/bits/atomic_base.h \
- /usr/include/c++/16/bits/atomic_lockfree_defines.h \
- /usr/include/c++/16/backward/auto_ptr.h /usr/include/c++/16/queue \
- /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
- /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
- /usr/include/c++/16/bits/stl_queue.h include/SpriteRenderer.h \
- include/Sprite.h include/SDL_include.h /usr/include/SDL2/SDL_image.h \
- /usr/include/SDL2/SDL.h /usr/include/c++/16/iostream \
- /usr/include/c++/16/ostream /usr/include/c++/16/bits/ostream.h \
- /usr/include/c++/16/ios /usr/include/c++/16/bits/ios_base.h \
+ /usr/include/sys/single_threaded.h \
  /usr/include/c++/16/bits/locale_classes.h \
  /usr/include/c++/16/bits/functexcept.h \
  /usr/include/c++/16/bits/locale_classes.tcc \
@@ -313,10 +293,31 @@ dep/Character.d bin/Character.o: src/Character.cpp \
  /usr/include/c++/16/bits/basic_ios.tcc \
  /usr/include/c++/16/bits/ostream_print.h \
  /usr/include/c++/16/bits/ostream.tcc /usr/include/c++/16/istream \
- /usr/include/c++/16/bits/istream.tcc include/Animation.h \
- include/GameObject.h include/Rect.h include/Gun.h include/Sound.h \
- /usr/include/SDL2/SDL_mixer.h include/State.h include/Music.h \
- include/GameObject.h include/Game.h
+ /usr/include/c++/16/bits/istream.tcc /usr/include/SDL2/SDL_mixer.h \
+ /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
+ /usr/include/c++/16/bits/stl_vector.h \
+ /usr/include/c++/16/bits/stl_bvector.h \
+ /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/bits/stl_raw_storage_iter.h \
+ /usr/include/c++/16/bits/align.h /usr/include/c++/16/bit \
+ /usr/include/c++/16/bits/unique_ptr.h \
+ /usr/include/c++/16/bits/shared_ptr.h \
+ /usr/include/c++/16/bits/shared_ptr_base.h \
+ /usr/include/c++/16/bits/allocated_ptr.h \
+ /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/ext/concurrence.h \
+ /usr/include/c++/16/bits/shared_ptr_atomic.h \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/backward/auto_ptr.h /usr/include/c++/16/queue \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
+ /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
+ /usr/include/c++/16/bits/stl_queue.h include/SpriteRenderer.h \
+ include/Sprite.h include/SDL_include.h /usr/include/SDL2/SDL_image.h \
+ /usr/include/SDL2/SDL.h include/Animation.h include/GameObject.h \
+ include/Rect.h include/Gun.h include/State.h include/Music.h \
+ include/GameObject.h include/Game.h include/Collider.h include/Zombie.h \
+ include/Camera.h include/Bullet.h
 /usr/include/stdc-predef.h:
 include/Character.h:
 include/Component.h:
@@ -657,22 +658,17 @@ include/Animation.h:
 /usr/include/c++/16/bits/enable_special_members.h:
 include/Vec2.h:
 include/Timer.h:
-/usr/include/c++/16/vector:
-/usr/include/c++/16/bits/stl_uninitialized.h:
-/usr/include/c++/16/bits/stl_vector.h:
-/usr/include/c++/16/bits/stl_bvector.h:
-/usr/include/c++/16/bits/vector.tcc:
-/usr/include/c++/16/memory:
-/usr/include/c++/16/bits/stl_tempbuf.h:
-/usr/include/c++/16/bits/stl_raw_storage_iter.h:
-/usr/include/c++/16/bits/align.h:
-/usr/include/c++/16/bit:
-/usr/include/c++/16/bits/unique_ptr.h:
-/usr/include/c++/16/bits/shared_ptr.h:
-/usr/include/c++/16/bits/shared_ptr_base.h:
+include/Sound.h:
+/usr/include/c++/16/iostream:
+/usr/include/c++/16/ostream:
+/usr/include/c++/16/bits/ostream.h:
+/usr/include/c++/16/ios:
+/usr/include/c++/16/exception:
+/usr/include/c++/16/bits/exception_ptr.h:
+/usr/include/c++/16/bits/cxxabi_init_exception.h:
 /usr/include/c++/16/typeinfo:
-/usr/include/c++/16/bits/allocated_ptr.h:
-/usr/include/c++/16/bits/refwrap.h:
+/usr/include/c++/16/bits/nested_exception.h:
+/usr/include/c++/16/bits/ios_base.h:
 /usr/include/c++/16/ext/atomicity.h:
 /usr/include/c++/16/x86_64-redhat-linux/bits/gthr.h:
 /usr/include/c++/16/x86_64-redhat-linux/bits/gthr-default.h:
@@ -702,31 +698,6 @@ include/Timer.h:
 /usr/include/bits/types/struct___jmp_buf_tag.h:
 /usr/include/c++/16/x86_64-redhat-linux/bits/atomic_word.h:
 /usr/include/sys/single_threaded.h:
-/usr/include/c++/16/ext/concurrence.h:
-/usr/include/c++/16/exception:
-/usr/include/c++/16/bits/exception_ptr.h:
-/usr/include/c++/16/bits/cxxabi_init_exception.h:
-/usr/include/c++/16/bits/nested_exception.h:
-/usr/include/c++/16/bits/shared_ptr_atomic.h:
-/usr/include/c++/16/bits/atomic_base.h:
-/usr/include/c++/16/bits/atomic_lockfree_defines.h:
-/usr/include/c++/16/backward/auto_ptr.h:
-/usr/include/c++/16/queue:
-/usr/include/c++/16/deque:
-/usr/include/c++/16/bits/stl_deque.h:
-/usr/include/c++/16/bits/deque.tcc:
-/usr/include/c++/16/bits/stl_heap.h:
-/usr/include/c++/16/bits/stl_queue.h:
-include/SpriteRenderer.h:
-include/Sprite.h:
-include/SDL_include.h:
-/usr/include/SDL2/SDL_image.h:
-/usr/include/SDL2/SDL.h:
-/usr/include/c++/16/iostream:
-/usr/include/c++/16/ostream:
-/usr/include/c++/16/bits/ostream.h:
-/usr/include/c++/16/ios:
-/usr/include/c++/16/bits/ios_base.h:
 /usr/include/c++/16/bits/locale_classes.h:
 /usr/include/c++/16/bits/functexcept.h:
 /usr/include/c++/16/bits/locale_classes.tcc:
@@ -750,13 +721,47 @@ include/SDL_include.h:
 /usr/include/c++/16/bits/ostream.tcc:
 /usr/include/c++/16/istream:
 /usr/include/c++/16/bits/istream.tcc:
+/usr/include/SDL2/SDL_mixer.h:
+/usr/include/c++/16/vector:
+/usr/include/c++/16/bits/stl_uninitialized.h:
+/usr/include/c++/16/bits/stl_vector.h:
+/usr/include/c++/16/bits/stl_bvector.h:
+/usr/include/c++/16/bits/vector.tcc:
+/usr/include/c++/16/memory:
+/usr/include/c++/16/bits/stl_tempbuf.h:
+/usr/include/c++/16/bits/stl_raw_storage_iter.h:
+/usr/include/c++/16/bits/align.h:
+/usr/include/c++/16/bit:
+/usr/include/c++/16/bits/unique_ptr.h:
+/usr/include/c++/16/bits/shared_ptr.h:
+/usr/include/c++/16/bits/shared_ptr_base.h:
+/usr/include/c++/16/bits/allocated_ptr.h:
+/usr/include/c++/16/bits/refwrap.h:
+/usr/include/c++/16/ext/concurrence.h:
+/usr/include/c++/16/bits/shared_ptr_atomic.h:
+/usr/include/c++/16/bits/atomic_base.h:
+/usr/include/c++/16/bits/atomic_lockfree_defines.h:
+/usr/include/c++/16/backward/auto_ptr.h:
+/usr/include/c++/16/queue:
+/usr/include/c++/16/deque:
+/usr/include/c++/16/bits/stl_deque.h:
+/usr/include/c++/16/bits/deque.tcc:
+/usr/include/c++/16/bits/stl_heap.h:
+/usr/include/c++/16/bits/stl_queue.h:
+include/SpriteRenderer.h:
+include/Sprite.h:
+include/SDL_include.h:
+/usr/include/SDL2/SDL_image.h:
+/usr/include/SDL2/SDL.h:
 include/Animation.h:
 include/GameObject.h:
 include/Rect.h:
 include/Gun.h:
-include/Sound.h:
-/usr/include/SDL2/SDL_mixer.h:
 include/State.h:
 include/Music.h:
 include/GameObject.h:
 include/Game.h:
+include/Collider.h:
+include/Zombie.h:
+include/Camera.h:
+include/Bullet.h:

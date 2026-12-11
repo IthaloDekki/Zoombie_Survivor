@@ -4,6 +4,7 @@
 #include "Vec2.h"
 #include "Timer.h"
 #include <string>
+#include "Sound.h"
 #include <vector>
 #include <memory>
 #include <queue>
@@ -30,6 +31,8 @@ class Character: public Component{
 
         void Issue(Command task);
         static Character* player;
+        void NotifyCollision(GameObject& other) override;
+        Vec2 GetPosition();
     
     private:
 
@@ -41,5 +44,9 @@ class Character: public Component{
         Timer deathTimer;
         Animator animator;
         bool facingLeft;
+        void TakeDamage(int damage);
+        Timer damageCooldown;
+        Sound hitSound;
+        Sound deathSound;
 
 };

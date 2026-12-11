@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include <SDL2/SDL_mixer.h>
 
