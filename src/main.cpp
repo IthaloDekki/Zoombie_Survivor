@@ -1,9 +1,13 @@
 #include "Game.h"
+#include "StageState.h"
+#include "TitleState.h"
 
 int main (int argc, char** argv)
 {
-    Game::GetInstance();
-    Game::GetInstance().Run();
+    Game& game = Game::GetInstance();
+    game.Push(new TitleState());
+    game.Run();
+
 
     return 0;
-};
+}

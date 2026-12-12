@@ -1,10 +1,12 @@
 #include "Resources.h"
 #include "Game.h"
 #include <SDL2/SDL_image.h>
+#include <stdexcept>
 
 unordered_map<string, SDL_Texture*> Resources::imageTable;
 unordered_map<string, Mix_Music*> Resources::musicTable;
 unordered_map<string, Mix_Chunk*> Resources::soundTable;
+unordered_map<string, TTF_Font*> Resources::fontTable;
 
 SDL_Texture* Resources::GetImage(string file)
 {
@@ -100,4 +102,37 @@ void Resources::ClearMusics()
     }
 
     musicTable.clear();
+}
+
+TTF_Font* Resources::GetFont(string file, int size)
+{
+    // A mesma fonte em tamanhos diferentes precisa de chaves diferentes
+    string key = file + to_string(size);
+    auto it = fontTable.find(key);
+
+    if (it != fontTable.end())
+    {
+        return it->second;
+    }
+
+    TTF_Font* font = TTF_OpenFont(file.c_str(), size);
+
+    if (font == nullptr)
+    {
+        throw runtime_error(TTF_GetError());
+    }
+
+    fontTable[key] = font;
+
+    return font;
+}
+
+void Resources::ClearFonts()
+{
+    for (auto& pair : fontTable)
+    {
+        TTF_CloseFont(pair.second);
+    }
+
+    fontTable.clear();
 }

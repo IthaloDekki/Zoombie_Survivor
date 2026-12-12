@@ -114,7 +114,7 @@ void Gun::Shoot(Vec2 target) {
         bulletGO->box.y = muzzlePos.y - bulletGO->box.h / 2.0f;
         bulletGO->angleDeg = pelletAngle * 180.0 / M_PI;
 
-        Game::GetInstance().GetState().AddObject(bulletGO);
+        Game::GetInstance().GetCurrentState().AddObject(bulletGO);
     }
-    
+
 }

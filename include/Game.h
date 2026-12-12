@@ -1,10 +1,13 @@
+#pragma once
 #include <SDL2/SDL.h>
-#include "State.h"
 #include <iostream>
+#include <stack>
+#include <memory>
+#include "State.h"
 
 using namespace std;
 
-class Game 
+class Game
 {
     string title;
     int width;
@@ -14,20 +17,21 @@ class Game
         static Game* instance;
         SDL_Window* window;
         SDL_Renderer* renderer;
-        State* state;
-        
+        State* storedState;
+        std::stack<std::unique_ptr<State>> stateStack;
+
         int frameStart;
         float dt;
         void CalculateDeltaTime();
 
         Game(string title, int width, int height);
 
-    public: 
+    public:
         ~Game();
         void Run();
         SDL_Renderer* GetRenderer();
-        State& GetState();
+        State& GetCurrentState();
+        void Push(State* state);
         static Game& GetInstance();
         float GetDeltaTime();
-
 };

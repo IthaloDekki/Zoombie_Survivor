@@ -26,7 +26,7 @@ Zombie::Zombie(GameObject& associated)
     animator.AddAnimation("hit", Animation(4, 4, 0));
     animator.AddAnimation("walking", Animation(0, 3, 0.15f));
     animator.AddAnimation("dead", Animation(5, 5, 0));
-    animator.AddAnimation("walkingLeft", Animation(0, 3, 10, SDL_FLIP_HORIZONTAL));
+    animator.AddAnimation("walkingLeft", Animation(0, 3, 0.15f, SDL_FLIP_HORIZONTAL));
 
     animator.SetAnimation("walking");
 }
@@ -78,7 +78,7 @@ void Zombie::Update(float dt) {
     if (hit) {
         hitTimer.Update(dt);
 
-        if (hitTimer.Get() >= 5.0f) {
+        if (hitTimer.Get() >= 0.5f) {
             animator.SetAnimation("walking");
             hit = false;
         };

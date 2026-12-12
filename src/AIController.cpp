@@ -2,9 +2,10 @@
 #include "Character.h"
 #include "GameObject.h"
 #include <cmath>
+#include <cstdlib>
 
-static const float REST_COOLDOWN = 2.0f;    
-static const float SHOOT_RANGE   = 150.0f;  
+static const float REST_COOLDOWN = 4.0f;    
+static const float SHOOT_RANGE   = 90.0f;  
 int AIController::npcCounter = 0;
 
 AIController::AIController(GameObject& associated)
@@ -42,9 +43,10 @@ void AIController::Update(float dt){
         }
         else {
             Vec2 target = Character::player->GetPosition();
+            target.x += std::rand() % 121 - 60;   // erro de até 60 px
+            target.y += std::rand() % 121 - 60;
             self->Issue(Character::Command(Character::Command::SHOOT, target.x, target.y));
-            restTimer.Restart();
-            state = RESTING;
+
         }
     }
 };

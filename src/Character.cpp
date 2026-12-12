@@ -3,7 +3,7 @@
 #include "Animation.h"
 #include "GameObject.h"
 #include "Gun.h"
-#include "State.h"
+#include "StageState.h"
 #include "Game.h"
 #include "Collider.h"
 #include "Zombie.h"
@@ -11,6 +11,7 @@
 #include <cmath>
 #include <Bullet.h>
 #include <iostream>
+#include <algorithm>
 
 Character::Character(GameObject& associated, string sprite)
     : Component(associated), speed(0.0f, 0.0f), linearSpeed(200), hp(100),
@@ -40,7 +41,7 @@ Character::~Character(){
 
 void Character::Start(){
     std::cout << "Character::Start chamado\n";
-    State& state = Game::GetInstance().GetState();
+    State& state = Game::GetInstance().GetCurrentState();
 
     weak_ptr<GameObject> self = state.GetObjectPtr(&associated);
 
@@ -105,6 +106,13 @@ void Character::Update(float dt) {
     }
 
     animator.Update(dt);
+
+    
+    const float minX = 640, minY = 512;
+    const float maxX = minX + 1280, maxY = minY + 1536;
+
+    associated.box.x = std::max(minX, std::min(associated.box.x, maxX - associated.box.w));
+    associated.box.y = std::max(minY, std::min(associated.box.y, maxY - associated.box.h));
 }
 
 void Character::Render() {};

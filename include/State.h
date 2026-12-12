@@ -1,28 +1,32 @@
 #pragma once
-#include "Music.h"
-#include "GameObject.h"
 #include <vector>
 #include <memory>
-using namespace std;
+#include "GameObject.h"
 
-class State 
-{
-    public:
-        State();
-        ~State();
-        bool QuitRequested();
-        void LoadAssets();
-        void Update(float dt);
-        void Render();
-        
-        void Start();
-        weak_ptr<GameObject> AddObject(GameObject* go);
-        weak_ptr<GameObject> GetObjectPtr(GameObject* go);
+class State {
+public:
+    State();
+    virtual ~State();              
+    virtual void LoadAssets() = 0; 
+    virtual void Update(float dt) = 0;
+    virtual void Render() = 0;
+    virtual void Start() = 0;
+    virtual void Pause() = 0;
+    virtual void Resume() = 0;
 
-    private:
-        Music music;
-        bool quitRequested;
-        bool started;
-        std::vector<std::shared_ptr<GameObject>> objectArray;
+    virtual std::weak_ptr<GameObject> AddObject(GameObject* object);
+    virtual std::weak_ptr<GameObject> GetObjectPtr(GameObject* object);
 
+    bool PopRequested();
+    bool QuitRequested();
+
+protected:
+    void StartArray();
+    virtual void UpdateArray(float dt);
+    virtual void RenderArray();
+
+    bool popRequested;
+    bool quitRequested;
+    bool started;
+    std::vector<std::shared_ptr<GameObject>> objectArray;
 };

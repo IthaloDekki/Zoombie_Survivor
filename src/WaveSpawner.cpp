@@ -4,7 +4,7 @@
 #include "AIController.h"
 #include "GameObject.h"
 #include "Game.h"
-#include "State.h"
+#include "StageState.h"
 #include "Camera.h"
 #include <cstdlib>
 #include <cmath>
@@ -40,17 +40,19 @@ void WaveSpawner::Update(float dt){
     if (zombieCounter < wave.zombies) {
         if (zombieCooldownTimer.Get() > wave.cooldown) {
 
-            // 1 NPC por wave, junto com o primeiro zumbi
+
             if (zombieCounter == 0) {
                 Vec2 npcPos = RandomSpawnPosition();
 
                 GameObject* npcGO = new GameObject();
-                npcGO->AddComponent(new Character(*npcGO, "resources/img/Player.png"));
+                Character* npc = new Character(*npcGO, "resources/img/NPC.png");
+                npc->ScaleSpeed(0.5f);   // metade da velocidade
+                npcGO->AddComponent(npc);
                 npcGO->AddComponent(new AIController(*npcGO));
                 npcGO->box.x = npcPos.x - npcGO->box.w / 2;
                 npcGO->box.y = npcPos.y - npcGO->box.h / 2;
 
-                Game::GetInstance().GetState().AddObject(npcGO);
+                Game::GetInstance().GetCurrentState().AddObject(npcGO);
             }
 
             Vec2 zombiePos = RandomSpawnPosition();
@@ -60,7 +62,7 @@ void WaveSpawner::Update(float dt){
             zombieGO->box.x = zombiePos.x - zombieGO->box.w / 2;
             zombieGO->box.y = zombiePos.y - zombieGO->box.h / 2;
 
-            Game::GetInstance().GetState().AddObject(zombieGO);
+            Game::GetInstance().GetCurrentState().AddObject(zombieGO);
 
             zombieCounter++;
             zombieCooldownTimer.Restart();

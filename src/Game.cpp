@@ -5,12 +5,15 @@
 #include <SDL2/SDL_mixer.h>
 #include <cstdlib>
 #include <ctime>
+#include <SDL2/SDL_ttf.h>
 
 
 Game* Game::instance = nullptr;
 
 Game::Game(string title, int width, int height)
-    :   frameStart(0),
+    :   
+        storedState(nullptr),
+        frameStart(0),
         dt(0.0f)
 {
     if(instance != nullptr){
@@ -46,6 +49,11 @@ Game::Game(string title, int width, int height)
         throw std::runtime_error(Mix_GetError());
     }
 
+    if (TTF_Init() != 0) {
+        SDL_Log("TTF_Init: %s", TTF_GetError());
+        exit(1);
+    }
+
     Mix_AllocateChannels(32);
 
     window = SDL_CreateWindow(
@@ -72,21 +80,31 @@ Game::Game(string title, int width, int height)
     {
         throw std::runtime_error(SDL_GetError());
     }
-
-    state = new State();
 };
 
 Game::~Game(){
+    if (storedState != nullptr) {
+        delete storedState;
+    }
+
+    while (!stateStack.empty()) {
+        stateStack.pop();
+    }
+
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     Mix_CloseAudio();
     Mix_Quit();
     IMG_Quit();
+    TTF_Quit();
     SDL_Quit();
 };
+State& Game::GetCurrentState(){
+    return *stateStack.top();
+}
 
-State& Game::GetState(){
-    return *state;
+void Game::Push(State* state){
+    storedState = state;
 }
 
 SDL_Renderer* Game::GetRenderer(){
@@ -94,19 +112,52 @@ SDL_Renderer* Game::GetRenderer(){
 };
 
 void Game::Run(){
-    state->Start();
-    while(!state->QuitRequested()){
+    if (storedState == nullptr) {
+        return;
+    }
+
+    stateStack.emplace(storedState);
+    storedState = nullptr;
+    stateStack.top()->Start();
+
+    while (!stateStack.empty() && !stateStack.top()->QuitRequested()) {
+
+        if (stateStack.top()->PopRequested()) {
+            stateStack.pop();
+            if (!stateStack.empty()) {
+                stateStack.top()->Resume();
+            }
+        }
+
+        if (storedState != nullptr) {
+            if (!stateStack.empty()) {
+                stateStack.top()->Pause();
+            }
+            stateStack.emplace(storedState);
+            storedState = nullptr;
+            stateStack.top()->Start();
+        }
+
+        if (stateStack.empty()) {
+            break;
+        }
+
         CalculateDeltaTime();
         InputManager::GetInstance().Update();
-        state->Update(GetDeltaTime());
-        state->Render();
+        stateStack.top()->Update(GetDeltaTime());
+        stateStack.top()->Render();
         SDL_RenderPresent(renderer);
         SDL_Delay(33);
+    }
+
+    while (!stateStack.empty()) {
+        stateStack.pop();
     }
 
     Resources::ClearImages();
     Resources::ClearMusics();
     Resources::ClearSounds();
+    Resources::ClearFonts();
 };
 
 Game& Game::GetInstance(){

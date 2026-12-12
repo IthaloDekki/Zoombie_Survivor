@@ -33,6 +33,7 @@ class Character: public Component{
         static Character* player;
         void NotifyCollision(GameObject& other) override;
         Vec2 GetPosition();
+        void ScaleSpeed(float factor) { linearSpeed *= factor; }
     
     private:
 
